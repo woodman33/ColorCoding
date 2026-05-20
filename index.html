@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ColorCoding</title>
+    <script>
+      window.EXCALIDRAW_ASSET_PATH = "https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/";
+      window.process = window.process || { env: { NODE_ENV: "development", IS_PREACT: "false" } };
+      window.addEventListener("error", function (e) {
+        var root = document.getElementById("root");
+        if (root && !root.firstChild) {
+          root.innerHTML =
+            '<pre style="color:#ff5577;background:#0c0c0c;padding:16px;font-family:monospace;white-space:pre-wrap;">' +
+            "Boot error: " +
+            (e && e.message ? e.message : String(e)) +
+            "\n" +
+            (e && e.error && e.error.stack ? e.error.stack : "") +
+            "</pre>";
+        }
+      });
+    </script>
+    <style>
+      html, body, #root { height: 100%; margin: 0; background: #0c0c0c; color: #eee; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

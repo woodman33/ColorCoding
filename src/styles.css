@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c0c0c;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+.app {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.toolbar {
+  width: 72px;
+  height: 100%;
+  background: #0c0c0c;
+  border-right: 1px solid #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toolbar-divider {
+  width: 40px;
+  height: 1px;
+  background: #222;
+  margin: 4px 0;
+}
+
+.toolbar-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid #222;
+  background: #141414;
+  color: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.toolbar-btn:hover {
+  background: #1a1a1a;
+  border-color: #333;
+}
+
+.toolbar-btn.active {
+  box-shadow: 0 0 0 2px #fff;
+  border-color: #fff;
+  background: #1a1a1a;
+}
+
+.toolbar-btn.run {
+  color: #00cc44;
+}
+
+.toolbar-btn.run:hover {
+  background: #002211;
+}
+
+.toolbar-btn.clear {
+  color: #ff4444;
+}
+
+.toolbar-btn.clear:hover {
+  background: #220000;
+}
+
+.toolbar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.excalidraw-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.excalidraw-wrapper > div:first-child {
+  width: 100%;
+  height: 100%;
+}
+
+.overlay-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.node-indicator {
+  position: absolute;
+  border: 2px dashed #0066ff;
+  border-radius: 4px;
+  opacity: 0.6;
+}
+
+.node-label {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0066ff;
+  background: #0c0c0c;
+  padding: 1px 4px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+
+.preview-pane {
+  width: 380px;
+  height: 100%;
+  background: #0c0c0c;
+  border-left: 1px solid #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.preview-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.preview-console {
+  height: 140px;
+  background: #0a0a0a;
+  border-top: 1px solid #1a1a1a;
+  padding: 10px 12px;
+  overflow-y: auto;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+  font-size: 12px;
+  color: #00cc44;
+  line-height: 1.5;
+}
+
+.console-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
